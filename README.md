@@ -2,7 +2,7 @@
 
 Multi-agent travel planner built with LangGraph, MCP, and Human-in-the-Loop (HITL) approval.
 ## Live Demo
-https://tripmate-ai.onrender.com
+https://multiagent-system-by-using-langraph-mcp.onrender.com/
 ## Features
 
 - **Supervisor Agent** routes the request to specialist agents
