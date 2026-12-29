@@ -45,6 +45,8 @@ llm = ChatGroq(
     model="openai/gpt-oss-20b",
     api_key=GROQ_API_KEY
 )
+llm_qwen = ChatGroq(model="qwen/qwen3.8-27b", api_key=GROQ_API_KEY)
+llm_big = ChatGroq(model="openai/gpt-oss-120b", api_key=GROQ_API_KEY)
 
 class TravelState(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], operator.add]
@@ -282,8 +284,7 @@ def flight_agent(state: TravelState):
             airport_data=str(airports)[:2000],
             airline_data=str(airlines)[:2000]
         )
-        response = llm.invoke([
-            SystemMessage(content="You are an expert travel flight planner."),
+        response = llm_qwen.invoke([SystemMessage(content="You are an expert travel flight planner."),
             HumanMessage(content=prompt)
         ])
         flight_data = response.content
@@ -357,8 +358,7 @@ Return:
 
 If exact live prices are unavailable, clearly label estimates as approximate.
 """
-    response = llm.invoke([
-        SystemMessage(content="You are a practical travel budget analyst."),
+    response = llm_qwen.invoke([SystemMessage(content="You are a practical travel budget analyst."),
         HumanMessage(content=prompt)
     ])
     return {
@@ -390,8 +390,7 @@ Budget Results:
 Make the itinerary practical, budget-aware, and easy to follow.
 Create a clear draft that is ready for human review.
 """
-    response = llm.invoke([
-        SystemMessage(content="You are an expert travel planner."),
+    response = llm_big.invoke([SystemMessage(content="You are an expert travel planner."),
         HumanMessage(content=prompt)
     ])
 
@@ -696,3 +695,4 @@ def resume_travel_agent(
     )
 
     return _serialize_result(result, thread_id)
+
