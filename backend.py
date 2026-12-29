@@ -75,7 +75,7 @@ KNOWN_AGENTS = {"flight_agent", "hotel_agent", "weather_agent", "budget_agent", 
 AGENT_ORDER = ["flight_agent", "hotel_agent", "weather_agent", "budget_agent", "itinerary_agent"]
 
 def _llm_text(system_prompt: str, user_prompt: str) -> str:
-    response = llm.invoke([SystemMessage(content=system_prompt), HumanMessage(content=user_prompt)])
+    response = llm_qwen.invoke([SystemMessage(content=system_prompt), HumanMessage(content=user_prompt)])
     return str(response.content)
 
 def _json_from_llm(text: str) -> dict[str, Any]:
@@ -491,8 +491,7 @@ Important:
 - Incorporate the human feedback when revision was requested.
 - Keep the response useful for real travel planning.
 """
-    response = llm.invoke([
-        SystemMessage(content="You are a professional AI travel booking assistant."),
+    response = llm_big.invoke([SystemMessage(content="You are a professional AI travel booking assistant."),
         HumanMessage(content=final_prompt)
     ])
 
@@ -695,4 +694,5 @@ def resume_travel_agent(
     )
 
     return _serialize_result(result, thread_id)
+
 
